@@ -137,7 +137,8 @@ input.figures { font-family: var(--font-figures); }
   padding: var(--space-1) 0;
 }
 .field-row .label { display: flex; align-items: center; min-height: var(--rule); }
-.field-row .value { border-left: var(--margin-rule); padding-left: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); min-height: var(--tap); }
+/* No rule between a label and its input: the input's own box already draws the line (design round 2). */
+.field-row .value { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); min-height: var(--tap); }
 .field-row.marked .label, td.marked input, .field-row.marked input { color: var(--flag); }
 .field-row.marked input, td.marked input { border-color: var(--flag); border-left: var(--margin-rule); border-left-width: var(--space-1); }
 
@@ -302,6 +303,10 @@ table.printed .exact-label { font: var(--text-xs) var(--font-label); text-transf
 .section-drawing text.words { font: var(--text-xs) var(--font-body); }
 .section-drawing text.scale { fill: var(--ink-muted); }
 .drawing figcaption .note { margin: var(--space-2) 0 0; }
+/* The cut-off pocket's hatch, as a legend swatch before its line in the caption (design round 2). */
+.drawing figcaption .swatch { display: inline-block; width: var(--space-4); height: var(--space-3); margin-right: var(--space-2); vertical-align: baseline; }
+.drawing figcaption .swatch .swatch-fill { fill: var(--water-top); stroke: var(--water-line); stroke-width: 1; }
+.drawing figcaption .swatch .swatch-line { fill: none; stroke: var(--water-line); stroke-width: 1; }
 
 /* The first screen (10.3): the opening beside the main example's block, the examples, then the calculator. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-6) 0; align-items: start; }

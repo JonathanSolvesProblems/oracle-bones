@@ -2889,6 +2889,9 @@ ranked the fixes. Done the same day:
 - QUICK-2's recorded screens: the Plex Mono file was its Latin-1 subset, so the box-drawing
   characters came from another font and the frame did not join. The Pi subset of the same
   package (2.5.0, 13.7 KB, OFL) now carries them.
+Then, on 2026-11-28: the rule between each form label and its input went (both critiques read it
+beside the input's own box as a stray double border; the printed tables keep it), and the cut-off
+line in the drawing's caption got a swatch of the pocket's hatch, so it reads as a legend entry.
 Not done, and why: moving the gauge into the water (a new layout problem for every shape),
 figures in Plex Mono (the charter sets them in Plex Sans Condensed), and one exaggeration per
 section (the band follows the water, so two discharges draw at different scales; the caption

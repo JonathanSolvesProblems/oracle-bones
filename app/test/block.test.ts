@@ -405,6 +405,14 @@ describe('labels: never on a line, never over one another, and 13 px at any widt
     }
   });
 
+  it('in the caption, the cut-off line is a legend entry with a swatch of the pocket\'s hatch', () => {
+    const cut = all.filter((g) => g.shape === 'irregular').map(drawnOf).find(({ m }) => m.words.some((x) => x.text === DRAWING_WORDS.cutOff))!;
+    const cap = findAll(blockView(cut.m), (n) => n.tag === 'figcaption')[0]!;
+    const line = findAll(cap, (n) => n.tag === 'p' && textOf(n).includes(DRAWING_WORDS.cutOff))[0]!;
+    expect(findAll(line, (n) => n.attrs.class === 'swatch cut-off')).toHaveLength(1);
+    expect(findAll(findAll(blockView(drawnOf(MAIN).m), (n) => n.tag === 'figcaption')[0]!, (n) => String(n.attrs.class ?? '').startsWith('swatch'))).toHaveLength(0);
+  });
+
   it('the cut-off label has a leader from the pocket of water it names', () => {
     const cut = all.filter((g) => g.shape === 'irregular').map(drawnOf).filter(({ m }) => m.words.some((x) => x.text === DRAWING_WORDS.cutOff));
     expect(cut.length).toBeGreaterThan(0);

@@ -429,7 +429,11 @@ function caption(m: DrawingModel, f: Frame, links: boolean): VNode {
   const n = f.exaggeration;
   return h('figcaption', {},
     h('p', { class: 'note' }, `${scaleText(n)}: ${n === 1 ? 'drawn at one scale across and up' : `elevations are drawn ${n} times the horizontal scale`}. The section is drawn extended upstream; that length is drawn, not computed.`),
-    m.words.map((w) => h('p', { class: 'note' }, w.text,
+    // A word drawn on the block reads as a legend entry: the cut-off line carries a swatch of the pocket's hatch.
+    m.words.map((w) => h('p', { class: 'note' },
+      w.text === DRAWING_WORDS.cutOff ? h('svg', { class: 'swatch cut-off', viewBox: '0 0 16 12', 'aria-hidden': 'true', focusable: 'false' },
+        h('rect', { class: 'swatch-fill', x: '0.5', y: '0.5', width: '15', height: '11' }),
+        h('path', { class: 'swatch-line', d: 'M0 8 L4 12 M0 4 L8 12 M0 0 L12 12 M4 0 L16 12 M8 0 L16 8 M12 0 L16 4' })) : null, w.text,
       w.haunting ? [' ', links ? h('a', { href: '#/limits' }, limitsNote(w.haunting)) : limitsNote(w.haunting), '.'] : null)));
 }
 
