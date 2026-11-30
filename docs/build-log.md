@@ -2905,3 +2905,32 @@ because Kiro skips a power whose name is already installed. Kiro's registry reco
 the repository's clone URL, path `powers/oracle-bones`, branch main; the 51 files it wrote match
 the repository's folder file for file, and the oracle server showed connected. No chat was sent,
 so no credits were used and the control case was not run in that window.
+
+## 2026-11-30, outside Kiro: the demo video
+
+
+
+
+
+Cut outside Kiro, with an AI coding assistant, from the person's own narration: the take
+
+
+trimmed to its first scripted word and sped up 4% (pitch kept) to fit under three minutes with
+
+
+its cards. The app shots were recorded from the live site; the Kiro shots are the session
+
+
+recordings of 2026-11-23 to 2026-11-26, composed so the chat can be read, with Kiro's own words
+
+
+("The problem isn't permission...") and the hook's refusal on screen as recorded. The spec and
+
+
+the headline plan are shown as their files. Every figure spoken has a source on screen and in the
+
+
+README's Sources section. Checked on the finished file: 2 min 57 s, the end card's QR code reads
+
+
+at 1080p and 480p, 48 kHz audio with whole AAC packets, -16.7 LUFS, no black frame.
