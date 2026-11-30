@@ -196,3 +196,32 @@ Kotsu, the mascot in the picture at the top, is in `art/` under CC BY 4.0 (`art/
 pictures were generated with an open image model on the author's own computer, from the brief in
 `docs/mascot.md`; `art/provenance.json` has each prompt and seed. Kotsu belongs to the power and
 does not appear in the app or on its printed sheet.
+
+## Sources
+
+Every figure in this README, in the app and in the demo video, with where it comes from.
+
+- **QUICK-2, FEMA, 1995, and FEMA's list of accepted models.** FEMA, "Hydraulic Numerical Models
+  Meeting the Minimum Requirement of National Flood Insurance Program":
+  https://www.fema.gov/flood-maps/products-tools/numerical-models/hydraulic lists "QUICK-2 1.0 and
+  up (Jan. 1995)", developed by FEMA, intended for Zone A areas, for water-surface elevations at
+  one cross section. Read 2026-11-26; read again on 2026-11-30 from the Web Archive's copy of
+  2026-04-10 (https://web.archive.org/web/20260410062550/https://www.fema.gov/flood-maps/products-tools/numerical-models/hydraulic),
+  because fema.gov refuses scripted requests.
+- **Joe Trimboli's words.** His message of 2026-11-20, quoted whole with his permission given the
+  same day; he agreed on 2026-11-27 to be named on the site and in the video.
+- **The worked example's ground.** USGS 3D Elevation Program, 1 m lidar DEM, through the USGS
+  Elevation Point Query Service (https://epqs.nationalmap.gov/v1/json); the address of each of the
+  40 queries is in `realdata/huntington-section-01.json`, and the stations are in
+  `realdata/huntington-section-01.tsv`.
+- **The worked example's 1-percent flood, 1,200 cfs.** The USGS StreamStats regional regression
+  estimate: Messinger and others, 2026, USGS Scientific Investigations Report 2025-5110,
+  https://doi.org/10.3133/sir20255110, recorded with its prediction interval in
+  `realdata/huntington-section-01.json`.
+- **594.37**, the water surface QUICK-2 prints for that example: its own screen, recorded in
+  `oracle/goldens/cases/nd-irr-000006.json`.
+- **3.27**, the control case's depth: `oracle/goldens/cases/nd-trap-000001.json`, printed again by
+  the power in a clean install (`docs/build-log.md`, session 16).
+- **980 of 999, and the 19 misses**: `results/headline.md`; the 19 by class in
+  `results/known-misses.json`.
+- **48 of 999** without the oracle: `results/ablation-manual-only.md`.
