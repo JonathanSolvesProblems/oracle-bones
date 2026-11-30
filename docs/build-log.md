@@ -2906,31 +2906,20 @@ the repository's clone URL, path `powers/oracle-bones`, branch main; the 51 file
 the repository's folder file for file, and the oracle server showed connected. No chat was sent,
 so no credits were used and the control case was not run in that window.
 
-## 2026-11-30, outside Kiro: the demo video
+## 2026-11-30, outside Kiro: the demo video, a Short and the thumbnails
 
+Cut outside Kiro, with an AI coding assistant, from my own narration: the take trimmed to its
+first scripted word and sped up 4% (pitch kept) to fit under three minutes with its cards. The
+app shots were recorded from the live site; the Kiro shots are the session recordings of
+2026-11-23 to 2026-11-26, composed so the chat can be read, with Kiro's own words ("The problem
+isn't permission...") and the hook's refusal on screen as recorded. The spec and the headline plan
+are shown as their files. Every figure spoken has a source on screen and in the README's Sources
+section. Checked on the finished file: 2 min 57 s, the end card's QR code reads at 1080p and
+480p, 48 kHz audio with whole AAC packets, -16.7 LUFS, no black frame.
 
-
-
-
-Cut outside Kiro, with an AI coding assistant, from the person's own narration: the take
-
-
-trimmed to its first scripted word and sped up 4% (pitch kept) to fit under three minutes with
-
-
-its cards. The app shots were recorded from the live site; the Kiro shots are the session
-
-
-recordings of 2026-11-23 to 2026-11-26, composed so the chat can be read, with Kiro's own words
-
-
-("The problem isn't permission...") and the hook's refusal on screen as recorded. The spec and
-
-
-the headline plan are shown as their files. Every figure spoken has a source on screen and in the
-
-
-README's Sources section. Checked on the finished file: 2 min 57 s, the end card's QR code reads
-
-
-at 1080p and 480p, 48 kHz audio with whole AAC packets, -16.7 LUFS, no black frame.
+A YouTube Short (1080 x 1920, 72 s) was cut from five windows of the same take, joined in
+measured silence. It is for the channel, not the submission. Its app shots were captured frame by
+frame from the live site at the phone layout; the Kiro shot is a crop of the same session
+recording, sped up and labelled so; the 999, 980 and 48 bars are drawn from `results/headline.md`
+and `results/ablation-manual-only.md`. The thumbnails use the app's own colours and IBM Plex, with
+the reach block captured from the live site.
