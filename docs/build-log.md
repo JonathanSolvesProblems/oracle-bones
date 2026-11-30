@@ -2836,7 +2836,7 @@ is now "quickened-3-", so the new worker also reloads pages of the one build tha
 ## 2026-11-27, outside Kiro: the second design round (task 19, criteria 10.7 to 10.12)
 
 **Done from the command line with an AI coding assistant, not in a Kiro session.** The brief is
-the designer's critique of the redesign (session 17), which saw only screenshots and scored it 6
+the critique of the redesign (session 17) by an AI reviewer given only screenshots, which scored it 6
 out of 10: the block, the gauge and the silt water credited; the flood too thin to see; the shell
 around it generic. The prompt written for Kiro from that critique could not be sent (no credits),
 so its five items were done by hand under the quickened-app spec, tests first.
@@ -2871,7 +2871,7 @@ README's commands (2,698 tests, the build, the preview, the golden check, 254 py
 README now says that `oracle_quick.py --full` exits with 1 while any case differs, as some do.
 
 ### A fresh critique of the round, and its fixes
-A second designer, again given only screenshots and nothing of the first critique, scored the
+A second AI reviewer, again given only screenshots and nothing of the first critique, scored the
 built round 5 out of 10 (1 is studio-made for this client, 10 generic; the first was 6). It kept
 the stationing, the single hue, the thumbnails, the field-by-field tables and the proof page, and
 ranked the fixes. Done the same day:

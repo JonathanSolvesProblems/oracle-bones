@@ -327,7 +327,7 @@ Tasks 1 to 13 are the core path. Tasks 14 and 15, the files, wait for the Exhume
     `views/story.ts`, `views/shell.ts`, `views/intro.ts` and `main.ts`.
     - _Requirements: 11.4_
 
-- [x] 19. The second design round (2026-11-27, outside Kiro; from a designer's critique that saw
+- [x] 19. The second design round (2026-11-27, outside Kiro; from an AI reviewer's critique that saw
   only screenshots and scored the redesign 6 out of 10)
   - [x] 19.1 Test: every irregular result golden is drawn in its band, nothing above the band's
     top, a break line for each run cut off, the flood at least 40 px deep at 640 px and 20 px at
