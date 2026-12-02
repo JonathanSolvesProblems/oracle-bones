@@ -2948,3 +2948,21 @@ redraws it at its container's width and replaces the svg, so a box read through 
 come back null for the old node. It failed 15 times in 40 on a busy machine. The test now measures
 inside the page, where a replaced node reads as width 0 and the check tries again: 40 of 40 under
 the same load. The app's code did not change.
+
+The same day, also outside Kiro, from a code review and a read of the entry by two fresh AI
+reviewers given the material but not my conclusions:
+
+- **Results labels ran over their values from 960 to about 1200 px.** The mode row does not wrap,
+  so it took the left page past its 5fr share (503 px at 960), and in the narrower results page
+  QUICK-2's one-line labels overlapped the printed figures: eight rows at 960 px, measured. The
+  layout tests only measured 1280. Below 1280 px the mode row may now wrap, from 960 px the two
+  pages split evenly, and the labels wrap rather than overlap; at 1280 and up nothing changed. A
+  new browser test loads the cut-off example at 960, 1024, 1100, 1200 and 1280 px and fails when
+  any label's text reaches its value or the page scrolls sideways (also at 375, 480 and 486 px,
+  where the mode row had pushed the page 6 px wide).
+- **Two steering files matched a folder that no longer exists.** `tech.md` and `mascot.md` matched
+  `power/**`; the power moved to `powers/oracle-bones/` on 2026-11-26, so neither loaded for the
+  power's files since. Both now match `powers/**`.
+- Not changed, noted: a visitor whose open tab still runs a build from before 2026-11-27 can lose
+  typed values once, when the new worker takes the page over; on a phone the result is shown above
+  the form but comes after it in the tab order.

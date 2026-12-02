@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["power/**", "README.md", "docs/**", "devpost/**", "art/**"]
+fileMatchPattern: ["powers/**", "README.md", "docs/**", "devpost/**", "art/**"]
 ---
 
 # Kotsu, the mascot

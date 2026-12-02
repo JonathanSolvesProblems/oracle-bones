@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["app/**", "oracle/**", "scripts/**", "power/**"]
+fileMatchPattern: ["app/**", "oracle/**", "scripts/**", "powers/**"]
 ---
 
 # Tech

@@ -409,6 +409,18 @@ button.primary { background: var(--ink); color: var(--canvas); }
   .field-row .label { min-height: var(--tap); padding-right: var(--space-3); }
 }
 
+/* Below 1280 px (2026-12-02 review, measured in e2e/shell.spec.ts): the mode row may wrap, so it never
+   scrolls the page sideways or widens the left page past its share; from 960 px the two pages split
+   evenly (minmax(0, 1fr): no content widens either), and QUICK-2's longest labels wrap rather than run
+   over the printed values. At 1280 px and up the spread is as before: modes on one row, labels on one line. */
+@media (min-width: 480px) and (max-width: 1279.98px) {
+  .modes { flex-wrap: wrap; }
+}
+@media (min-width: 960px) and (max-width: 1279.98px) {
+  .spread:not(.solo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  table.printed tbody th[scope='row'], table.printed thead th:first-child { white-space: normal; }
+}
+
 /* The reach block (task 17.2; charter laws 7 to 10). Its type is --text-md in a 440-unit viewBox, 12.5px on a phone. */
 .section-drawing.reach-block { height: auto; }
 .block-host { width: 100%; }

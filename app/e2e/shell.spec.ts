@@ -48,6 +48,34 @@ test('on a desktop the four modes are one row, each on one line, inside the left
   expect(notBuilt).toBeGreaterThanOrEqual(12);
 });
 
+test('from 960 px up, no results label runs into its value, and no width scrolls sideways', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'widths set here');
+  // 2026-12-02 review: at 960 to about 1200 px the mode row's width took the left column past its
+  // 5fr share and the one-line labels ran over the printed values; 1280, the only width measured
+  // before, was fine.
+  for (const width of [960, 1024, 1100, 1200, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    await page.locator('button.example').nth(1).click();
+    await expect(page.locator('#results table.printed')).toHaveCount(2);
+    const overlaps = await page.locator('#results table.printed tbody tr').evaluateAll((rows) => rows.flatMap((row) => {
+      const th = row.querySelector('th'); const td = row.querySelector('td[data-field]');
+      if (!th || !td) return [];
+      const text = (el: Element) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      return text(th).right > text(td).left - 2 ? [`${th.textContent?.trim()}: ${Math.round(text(th).right)} > ${Math.round(text(td).left)}`] : [];
+    }));
+    expect(overlaps, `labels over values at ${width} px`).toEqual([]);
+    const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(sideways, `sideways scroll at ${width} px`).toBeLessThanOrEqual(0);
+  }
+  for (const width of [375, 480, 486]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(sideways, `sideways scroll at ${width} px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test('on a desktop both results tables share one column grid, QUICK-2\'s labels on one line, and the cut-off line is written once', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the desktop tables');
   await open(page);
