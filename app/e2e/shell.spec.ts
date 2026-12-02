@@ -19,6 +19,29 @@ test('on a phone the result comes straight after the examples, the sources close
   await expect(page.locator('#results .example-sources summary')).toBeVisible();
 });
 
+test('on a phone the tab order is the order on screen: from the examples into the result, not the calculator', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the phone order');
+  // 2026-12-02 review: the result was moved first on screen by CSS order only, so the keyboard and a
+  // screen reader went from the examples to the calculator, then back up to the result.
+  await open(page);
+  const examples = page.locator('button.example');
+  await examples.nth(0).click();
+  await expect(page.locator('#results svg.section-drawing')).toBeVisible();
+  const resultsFirst = () => page.evaluate(() => {
+    const notes = document.querySelector('section.field-notes')!;
+    return (document.getElementById('results')!.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+  });
+  expect(await resultsFirst(), 'the result is before the calculator in the page').toBe(true);
+  await examples.last().focus();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('#results')), 'Tab from the last example goes into the result').toBe(true);
+  // Turned to a width of two pages, the result is the right page again, after the calculator, and back.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect.poll(resultsFirst).toBe(false);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect.poll(resultsFirst).toBe(true);
+});
+
 test('the loaded example is pressed and shows its section', async ({ page }) => {
   await open(page);
   const buttons = page.locator('button.example');

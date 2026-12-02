@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './golden.ts';
+import { calculatePage } from '../src/ui/views/calculate.ts';
+import { findAll, h } from '../src/ui/vnode.ts';
 
 const css = readFileSync(join(ROOT, 'app', 'src', 'ui', 'styles', 'app.css'), 'utf-8');
 const tokens = readFileSync(join(ROOT, 'app', 'src', 'ui', 'styles', 'tokens.css'), 'utf-8');
@@ -22,8 +24,18 @@ const media = (cond: string): string => {
 };
 
 describe('the shell (criterion 10.12)', () => {
-  it('on a phone the result comes straight after the examples (10.10)', () => {
-    expect(media('max-width: 959.98px')).toMatch(/\.spread:not\(\.solo\) \.sketch \{ order: -1; \}/);
+  it('on a phone the result comes straight after the examples, first in the page as on screen (10.10)', () => {
+    // Amended 2026-12-02: CSS order moved the result up on screen only, and the tab order went from the
+    // examples to the calculator. The page itself now puts the result first below 960 px.
+    const state = { mode: null, shape: null, values: {}, rows: [], marked: new Set<string>() };
+    const sections = (oneColumn: boolean) => findAll(calculatePage(state, { results: h('p', {}, 'a result'), oneColumn }),
+      (n) => n.tag === 'section').map((n) => n.attrs.class);
+    expect(sections(true)).toEqual(['sketch', 'field-notes']);
+    expect(sections(false)).toEqual(['field-notes', 'sketch']);
+    // The width the page switches at is the stylesheet's one-column width, and no CSS order moves the result.
+    const main = readFileSync(join(ROOT, 'app', 'src', 'ui', 'main.ts'), 'utf-8');
+    expect(main).toContain("matchMedia('(max-width: 959.98px)')");
+    expect(css).not.toMatch(/\border:\s*-?\d/);
   });
 
   it('the four modes stay on one row wherever 480 px allow, "not built yet" under its mode at the 12 px type', () => {

@@ -2963,9 +2963,21 @@ reviewers given the material but not my conclusions:
 - **Two steering files matched a folder that no longer exists.** `tech.md` and `mascot.md` matched
   `power/**`; the power moved to `powers/oracle-bones/` on 2026-11-26, so neither loaded for the
   power's files since. Both now match `powers/**`.
-- Not changed, noted: a visitor whose open tab still runs a build from before 2026-11-27 can lose
-  typed values once, when the new worker takes the page over; on a phone the result is shown above
-  the form but comes after it in the tab order.
+- **The worker could reload a page holding typed values.** When a newer build's worker replaced a
+  build deployed before 2026-11-27 13:20, it reloaded every open page of the site, since those pages
+  cannot reload themselves. A page left open with typed values lost them. The fonts load lazily, so a
+  tab left open for days can still start the browser's update check the first time it draws a
+  result. Neither the worker nor those pages can tell whether anything was typed, so the worker now
+  never reloads a page: such a page keeps its one line, "A newer build of Quickened has taken over
+  since this page opened.", with its own Reload control. The cost is one tap for a visitor last here between 2026-11-26 17:28 and
+  2026-11-27 13:20. Pages of every build since then still reload themselves when nothing was typed
+  on them. The browser test that expected the worker's reload now holds a typed value through the
+  takeover with no navigation, and fails on the old worker. Criterion 1.13 is amended to say so.
+- **On a phone the tab order did not match the screen.** The result was moved above the calculator
+  by CSS `order` alone, so the keyboard and a screen reader went from the examples into the
+  calculator, then back up to the result. Below 960 px the page now puts the result first in the
+  page itself, and redraws when the width crosses 960 px. A browser test presses Tab from the last
+  example and lands in the result, and fails on the old layout. Criterion 10.10 is amended to say so.
 - **A ninth gallery sheet, Kiro's own panels.** The cold read found that only one sheet showed
   Kiro itself. Two frames of the 2026-11-26 recordings, cropped and not edited, show the settings
   panel in this repository (specs, the four hooks, the steering, the oracle's server with 9 tools)

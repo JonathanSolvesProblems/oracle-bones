@@ -35,6 +35,11 @@ export interface CalculatePageParts {
   examples?: Child | null;
   /** The loaded example's sources block (criterion 8.7): under the result when there is one, else under the form. */
   afterForm?: Child | null;
+  /**
+   * One column (below 960 px): the results come before the field notes in the page itself, so the
+   * reading and tab order is the order on screen (criterion 10.10, amended 2026-12-02).
+   */
+  oneColumn?: boolean;
 }
 
 export const PICK_PROMPT = 'Pick a mode and the shape of the cross section.';
@@ -55,14 +60,14 @@ export function calculatePage(s: CalculatorState, parts: CalculatePageParts = {}
   // Before a calculation the right page is empty and hidden: there is no ruled notepad (criterion 10.3). On a phone
   // the result comes first, straight after the examples, and the example's sources under it (criterion 10.10).
   const results = parts.results ?? null;
+  const notes = h('section', { class: 'field-notes', 'aria-label': 'Field notes' },
+    h('h2', { class: 'calculate-heading' }, CALCULATE_HEADING),
+    picker(pickerModel(s.mode, s.shape)),
+    left,
+    results ? null : parts.afterForm ?? null);
+  const sketch = h('section', { class: 'sketch', 'aria-label': 'Results', id: 'results', tabindex: '-1' }, results, results ? parts.afterForm ?? null : null);
   return h('div', { class: 'calculate' },
     parts.hero ?? null,
     parts.examples ?? null,
-    h('div', { class: results ? 'spread' : 'spread solo' },
-      h('section', { class: 'field-notes', 'aria-label': 'Field notes' },
-        h('h2', { class: 'calculate-heading' }, CALCULATE_HEADING),
-        picker(pickerModel(s.mode, s.shape)),
-        left,
-        results ? null : parts.afterForm ?? null),
-      h('section', { class: 'sketch', 'aria-label': 'Results', id: 'results', tabindex: '-1' }, results, results ? parts.afterForm ?? null : null)));
+    h('div', { class: results ? 'spread' : 'spread solo' }, ...(parts.oneColumn ? [sketch, notes] : [notes, sketch])));
 }

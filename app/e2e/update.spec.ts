@@ -4,7 +4,8 @@
 // build's worker takes over the open page, the page says so in one line with a reload control,
 // keeps what was typed and does not reload by itself; the control loads the second build.
 // Amended 2026-11-27: a page where nothing was typed reloads by itself, and a page of a build from
-// before the amendment is reloaded by the newer build's worker.
+// before the amendment is reloaded by the newer build's worker. Amended 2026-12-02: the worker never
+// reloads a page, so a page of a build from before 2026-11-27 keeps what was typed on it.
 import { expect, test } from '@playwright/test';
 import { createServer, type Server } from 'node:http';
 import { cpSync, existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -121,10 +122,12 @@ test('a page where nothing was typed reloads into the newer build by itself, on 
   await expect(page.locator('#update-line')).toHaveCount(0);
 });
 
-// Pages of the builds deployed before the amendment only show the line. When the newer build's
-// worker replaces such a build (its cache is named without "quickened-3-"), the worker reloads
-// those pages itself. Here the page holds a typed value, so the reload can only be the worker's.
-test('a page of a build from before the amendment is reloaded into the newer build by its worker', async ({ page }, info) => {
+// Pages of the builds deployed before the amendment only show the line. Until 2026-12-02 the newer
+// build's worker reloaded those pages itself when it replaced such a build (its cache named without
+// "quickened-3-"), and a page left open with typed values lost them. Amended 2026-12-02: the worker
+// takes the page over and never reloads it. Here the page holds a typed value, so a reload could
+// only be the worker's.
+test('a page of a build from before the amendment keeps its typed value when the newer build\'s worker takes over', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the worker does not depend on the width');
   test.setTimeout(300_000);
   const { a, b } = await ready();
@@ -143,8 +146,19 @@ test('a page of a build from before the amendment is reloaded into the newer bui
   const [key, value] = Object.entries(fieldInputs(g))[0]!;
   await page.locator(`#field-${key}`).fill(value);
 
+  let navigations = 0;
+  page.on('framenavigated', (f) => { if (f === page.mainFrame()) navigations++; });
   root = b;
   await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())?.update(); });
-  await expect(page.locator('meta[name="quickened-test-build"]')).toHaveAttribute('content', 'B', { timeout: 30_000 });
-  await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('quickened-')).join())).toMatch(/^quickened-3-[0-9a-f]{16}$/);
+  // The newer build's worker has taken over: its cache is the only one left.
+  await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('quickened-')).join()), { timeout: 30_000 })
+    .toMatch(/^quickened-3-[0-9a-f]{16}$/);
+  await expect(page.locator('#update-line')).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(3000);
+  expect(navigations, 'the worker reloaded the page').toBe(0);
+  await expect(page.locator(`#field-${key}`)).toHaveValue(value);
+  await expect(page.locator('meta[name="quickened-test-build"]')).toHaveAttribute('content', 'A');
+  // The line's control is the reader's, and loads the newer build.
+  await page.locator('#update-line').getByRole('button', { name: 'Reload' }).click();
+  await expect(page.locator('meta[name="quickened-test-build"]')).toHaveAttribute('content', 'B');
 });

@@ -372,8 +372,8 @@ button.primary { background: var(--ink); color: var(--canvas); }
   .top-line .name { letter-spacing: var(--label-tracking); }
   button.calculate { width: 100%; }
   .section-drawing { height: var(--drawing-phone-height); }
-  /* The result first, straight after the examples (10.10). */
-  .spread:not(.solo) .sketch { order: -1; }
+  /* The result first, straight after the examples (10.10): views/calculate.ts puts it first in the
+     page below this width, so the tab order is the order on screen. */
 }
 
 /* The four modes on one row wherever they fit, in the label face (10.12). */
