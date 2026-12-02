@@ -1,6 +1,6 @@
 // Criteria 10.10 to 10.12 (2026-11-27, the second design round), measured in the browser.
 import { expect, test } from '@playwright/test';
-import { open } from './helpers.ts';
+import { calculate, fieldInputs, fill, golden, open, pick } from './helpers.ts';
 
 test('on a phone the result comes straight after the examples, the sources closed under it', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'the phone order');
@@ -40,6 +40,26 @@ test('on a phone the tab order is the order on screen: from the examples into th
   await expect.poll(resultsFirst).toBe(false);
   await page.setViewportSize({ width: 375, height: 812 });
   await expect.poll(resultsFirst).toBe(true);
+});
+
+test('printed from a desktop, a held screen still puts its message before the calculator, as paper is one column', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the desktop width');
+  // 2026-12-02 code review: the order follows the screen's width, and paper is narrower than 960 px.
+  const g = golden('nd-circ-000008');
+  await open(page);
+  await pick(page, g.mode, g.shape);
+  await fill(page, fieldInputs(g));
+  await calculate(page);
+  await expect(page.locator('#results .state-held')).toBeVisible();
+  const resultsFirst = () => page.evaluate(() => {
+    const notes = document.querySelector('section.field-notes')!;
+    return (document.getElementById('results')!.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+  });
+  expect(await resultsFirst()).toBe(false);
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  expect(await resultsFirst(), 'while printing, the message comes first').toBe(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  expect(await resultsFirst()).toBe(false);
 });
 
 test('the loaded example is pressed and shows its section', async ({ page }) => {

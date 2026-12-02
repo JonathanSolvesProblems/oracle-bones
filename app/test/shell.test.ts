@@ -32,9 +32,10 @@ describe('the shell (criterion 10.12)', () => {
       (n) => n.tag === 'section').map((n) => n.attrs.class);
     expect(sections(true)).toEqual(['sketch', 'field-notes']);
     expect(sections(false)).toEqual(['field-notes', 'sketch']);
-    // The width the page switches at is the stylesheet's one-column width, and no CSS order moves the result.
+    // The page is one column exactly where the stylesheet's two pages do not apply, and no CSS order moves the result.
     const main = readFileSync(join(ROOT, 'app', 'src', 'ui', 'main.ts'), 'utf-8');
-    expect(main).toContain("matchMedia('(max-width: 959.98px)')");
+    expect(main).toContain("matchMedia('not all and (min-width: 960px)')");
+    expect(media('min-width: 960px')).toMatch(/\.spread \{ grid-template-columns: 5fr 7fr;/);
     expect(css).not.toMatch(/\border:\s*-?\d/);
   });
 

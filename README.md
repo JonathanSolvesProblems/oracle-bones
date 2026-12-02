@@ -127,8 +127,8 @@ by the same rule. See [results/ablation-manual-only.md](results/ablation-manual-
 [results/known-misses.json](results/known-misses.json). No cause is found yet for any of them, and
 none is explained beyond what the recorded answers show.
 
-**Predictions before runs.** Each time a rule was proposed, its predictions for new cases were
-committed before those cases were run on the program. This is the whole record, misses included,
+**Predictions before runs.** From round A-005 on, each rule proposed for the circle had its
+predictions for new cases committed before those cases were run on the program. This is the whole record, misses included,
 from [results/held-out.md](results/held-out.md):
 
 | Round | Committed | Right | What was predicted |
@@ -174,7 +174,7 @@ power, each rule from what the 1995 program printed:
 | Specs | `.kiro/specs/` | Seven specs. The solver's acceptance criteria, all about what the program does, each cite the recorded case that showed it; a script fails when a citation is missing. |
 | MCP server | `oracle/mcp_server.py`, `.kiro/settings/mcp.json` | The oracle: boots the original in an emulator in Docker and answers one case at a time. |
 | Custom agents | `.kiro/agents/` | The Exhumer questions the program and writes requirements. The Skeptic tries to disprove them. |
-| Hooks | `.kiro/hooks/` | The guard refuses any edit to a recorded answer. Two more grade the rebuild after each task and on save, and one reports the ledger when a turn ends. |
+| Hooks | `.kiro/hooks/` | The guard refuses any edit by Kiro's file tools to a recorded answer (the goldens manifest check covers a shell edit). Two more grade the rebuild after each task and on save, and one reports the ledger when a turn ends. |
 | Steering | `.kiro/steering/` | The oracle law: the dead program is right about what it does, even where the textbook disagrees. |
 | Workflow | `.kiro/workflows/` | Chains the Exhumer and the Skeptic, and ships in the power. In this build each agent ran in its own session instead. |
 | Power | `powers/oracle-bones/` | The method packaged for another program: the server, the `resurrect` skill, and the files a new workspace needs. |

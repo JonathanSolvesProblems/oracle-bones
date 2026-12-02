@@ -19,7 +19,7 @@ export const KEY_LINE_SENTENCE = 'QUICK-2 writes this message over its key line 
 export const HELD_SENTENCE = 'QUICK-2 stays on this input and shows no message: it does not take the value. Your other values are kept.';
 /** The held state's heading, in a reviewer's words (criterion 11.3). */
 export const HELD_HEADING = 'QUICK-2 stopped at this input';
-export const INVALID_SENTENCE = 'Quickened sends QUICK-2 only plain decimals, such as 12, .035 or -1. What QUICK-2 does with an empty field or other text has not been observed.';
+export const INVALID_SENTENCE = 'Quickened takes only plain decimals, such as 12, .035 or -1. What QUICK-2 does with an empty field or other text has not been observed.';
 
 export interface FlagLine { number: number; text: string; fields: string[]; }
 

@@ -34,8 +34,11 @@ let origin: Origin = 'typed';
 let printing: Date | null = null;
 /** The last calculation, until an input or the pair changes. */
 let last: { job: AppJob; screen: ScreenState } | null = null;
-/** Below 960 px the page is one column, the result first in the page as on screen (10.10); app.css has the same width. */
-const oneColumn = window.matchMedia('(max-width: 959.98px)');
+/**
+ * One column wherever app.css's two pages (min-width: 960px) do not apply, so the two agree at any
+ * zoom: the result comes first in the page as on screen (10.10). Paper is one column too.
+ */
+const oneColumn = window.matchMedia('not all and (min-width: 960px)');
 
 function page(route: Route): Child {
   switch (route) {
@@ -55,7 +58,7 @@ function page(route: Route): Child {
         hero: heroView({ block: !view }),
         examples: examplesView(loaded && origin === loaded ? loaded : null),
         afterForm: loaded ? exampleBlock(loaded, origin) : null,
-        oneColumn: oneColumn.matches,
+        oneColumn: oneColumn.matches || printing !== null,
       });
     }
   }
@@ -217,7 +220,9 @@ function draw(): void {
 let scrolledTo: string | null = null;
 
 window.addEventListener('hashchange', draw);
-oneColumn.addEventListener('change', draw);
+// Only the calculator with a result is laid out differently in one column; any other page keeps its
+// focus and its open sections when the width crosses 960 px.
+oneColumn.addEventListener('change', () => { if (last && routeOf(location.hash) === 'calculate') draw(); });
 window.addEventListener('beforeprint', () => { printing = new Date(); draw(); });
 window.addEventListener('afterprint', () => { printing = null; draw(); });
 draw();

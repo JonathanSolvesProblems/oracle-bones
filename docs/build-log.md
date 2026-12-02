@@ -2990,3 +2990,16 @@ reviewers given the material but not my conclusions:
   as the story's did that morning: 53 chat sessions, with the build log's 17 numbered working
   sessions; the steering and the workflow as drafted before session 1, apart from one change to
   `structure.md`; and the workflow, which chains the two agents but was not run in this build.
+- **After submitting, a code review of the two fixes and a second cold read of the entry.** The
+  review found no break in either fix and three small things, now changed: the page redraws on
+  crossing 960 px only for the calculator with a result, so other pages keep their focus and open
+  sections; printing counts as one column, so a held or refused screen prints its message first
+  (a browser test fires beforeprint on a held case); and "one column" is written as the exact
+  opposite of the stylesheet's two-page rule, so the two agree at any zoom. The cold read found
+  sentences the files do not back, corrected in the README and the entry's story: FEMA's own
+  QUICK-2 tutorial is online, so Joe wrote two guides, not "the two that exist"; the prediction
+  record starts at round A-005; the replaced rule's 5 of 13 was on the same round's pipes, not
+  the same pipes; the guard catches Kiro's file tools, and the goldens manifest check catches a
+  shell edit; the 48 of 999 baseline's numbers were close (median 0.19%) but not the same; and
+  the two irregular-section modes that are not built are named. The empty-field message said
+  Quickened "sends" QUICK-2 plain decimals; it now says Quickened takes them.

@@ -26,8 +26,9 @@ worker.addEventListener('install', (event) => {
 // The worker takes over the open pages and never reloads one (criterion 1.13, amended 2026-12-02).
 // Only a page knows whether anything was typed on it. The pages of builds from 2026-11-27 13:20 on
 // reload themselves when nothing was; the pages of the builds deployed before that cannot tell, and
-// show one line with a Reload control instead. A page of such a build left open with typed values,
-// which a reload by the worker would have emptied, keeps them.
+// show one line with a Reload control instead (every deployed build has it: the first deploy, on
+// 2026-11-26 at 17:28, came after the line was added). A page of such a build left open with typed
+// values, which a reload by the worker would have emptied, keeps them.
 worker.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
     .then((keys) => Promise.all(keys.filter((k) => k.startsWith('quickened-') && k !== CACHE).map((k) => caches.delete(k))))
