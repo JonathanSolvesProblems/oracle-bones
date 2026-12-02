@@ -24,7 +24,7 @@ first visit.
 
 ### The app, from a clone
 
-Needs Node 24 or later. These are the commands of a run in a fresh clone on 2026-11-26:
+Needs Node 24 or later. These are the commands of a run in a fresh clone on 2026-12-02:
 
 ```
 git clone https://github.com/JonathanSolvesProblems/oracle-bones.git

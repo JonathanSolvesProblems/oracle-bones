@@ -16,10 +16,15 @@ test('the block is laid out in the width it has: every label is 13 px, the front
   const block = page.locator('.hero svg.reach-block');
   await expect(block).toBeVisible();
   // The first measure redraws the drawing at its container's width, so the viewBox is as wide as the svg.
+  // That redraw replaces the host's svg, so a box read through the locator can come back null for the
+  // old node; measured inside the page, a replaced node reads as width 0 and the poll tries again.
+  const fit = () => block.evaluate((svg: SVGSVGElement) => {
+    const r = svg.getBoundingClientRect();
+    return { width: r.width, height: r.height, vb: svg.viewBox.baseVal.width };
+  });
   await expect.poll(async () => {
-    const box = (await block.boundingBox())!;
-    const vb = (await block.getAttribute('viewBox'))!.split(' ').map(Number);
-    return Math.abs(vb[2]! - box.width) < 1.5;
+    const f = await fit();
+    return f.width > 0 && Math.abs(f.vb - f.width) < 1.5;
   }).toBe(true);
   const sizeOf = (els: Element[]) => els.map((e) => {
     const svg = (e as SVGTextElement).ownerSVGElement!;
@@ -34,10 +39,10 @@ test('the block is laid out in the width it has: every label is 13 px, the front
   }
   // The painted mark's figure is larger (criterion 10.8): 18 px on a desktop, 14 on a phone.
   const [figure] = await block.locator('text.hwm-figure').evaluateAll(sizeOf);
-  const wide = (await block.boundingBox())!.width >= 560;
+  const box = await fit();
+  const wide = box.width >= 560;
   expect(figure!).toBeGreaterThanOrEqual(wide ? 17.5 : 13.5);
   expect(figure!).toBeLessThanOrEqual(wide ? 18.5 : 14.5);
-  const box = (await block.boundingBox())!;
   const frame = box.width * (box.width >= 560 ? 0.6 : 0.75);
   expect(box.height, 'no empty band: the block is no taller than its frame, a little over').toBeLessThanOrEqual(frame + 14);
   expect(box.height).toBeGreaterThan(frame * 0.7);

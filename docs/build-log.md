@@ -2925,3 +2925,26 @@ frame from the live site at the phone layout; the Kiro shot is a crop of the sam
 recording, sped up and labelled so; the 999, 980 and 48 bars are drawn from `results/headline.md`
 and `results/ablation-manual-only.md`. The thumbnails use the app's own colours and IBM Plex, with
 the reach block captured from the live site.
+
+## 2026-12-02, outside Kiro: FEMA said "Feemah", a card for what it stands for, and a test race
+
+Joe pointed out that FEMA is said "Feemah". I re-recorded the two lines that say it, five takes of
+the opening line and nine of "Quickened isn't a FEMA product", and they were cut in outside Kiro,
+with an AI coding assistant. Each take was transcribed on its own by two speech models, which set
+aside the takes with a stumble or a dropped word; of the rest, the ones kept (the third take of the
+opening line, the last take of the other) are the closest in pitch and tone to the narration around
+them. Both recordings pass through a noise gate, so every join sits in digital silence, and the
+pause before and after each line keeps its old length. The new reading of the second line is
+quicker than the old one, so the video is now 2 min 53 s.
+
+The first time FEMA is said, a card spells it out for about five seconds: Federal Emergency
+Management Agency, United States government. The Short has the new opening line and the same card.
+Checked on the finished file: 2 min 53 s, the end card's QR code reads at 1080p and 480p, 48 kHz
+audio with whole AAC packets, -16.7 LUFS, no black frame.
+
+A run of the README's commands in a fresh clone of this repository passed everything but one
+browser test, "the block is laid out in the width it has". The first measure of the reach block
+redraws it at its container's width and replaces the svg, so a box read through the locator could
+come back null for the old node. It failed 15 times in 40 on a busy machine. The test now measures
+inside the page, where a replaced node reads as width 0 and the check tries again: 40 of 40 under
+the same load. The app's code did not change.
