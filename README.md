@@ -13,6 +13,8 @@ two things made from it without its source code:
 
 Quickened is an independent rebuild of QUICK-2 v1.0. It is not a FEMA product and is not accepted by FEMA: FEMA's list of accepted models names QUICK-2, not Quickened. Use it as a cross-check.
 
+The demo video, 2 min 53 s: https://www.youtube.com/watch?v=KVpJEelnPdA
+
 ## How to run it
 
 ### The app, with nothing to install
@@ -92,6 +94,23 @@ cloned it, installed 51 files identical to `powers/oracle-bones`, and its MCP SE
 `power-oracle-bones-oracle` connected. No chat was sent in that window, so the control case was
 not run there.
 
+## The video and the pictures
+
+[![The demo video on YouTube, 2 min 53 s: QUICK-2's screen and Quickened's answer for the same section](https://img.youtube.com/vi/KVpJEelnPdA/maxresdefault.jpg)](https://www.youtube.com/watch?v=KVpJEelnPdA)
+
+The demo video, 2 min 53 s: https://www.youtube.com/watch?v=KVpJEelnPdA. A 71-second cut:
+https://www.youtube.com/shorts/-D8y2wQPGOE. The write-up of how it was made, on the author's site:
+https://jonathanandrei.com/blog/quickened-oracle-bones-fema-quick2-flood-program-rebuilt-from-the-binary/
+
+Six of the entry's gallery sheets, made by `devpost/gallery/build.mjs` from the live app, the
+results files and frames of the Kiro window recorded on 2026-11-26:
+
+| | |
+|---|---|
+| ![Quickened's result for Grapevine Branch: the cross section drawn with its water surface, and the fields QUICK-2 prints](docs/pictures/what-it-is.jpg) | ![QUICK-2's own recorded screen beside Quickened's result for the same inputs; both print WS ELEV 594.37](docs/pictures/same-answer.jpg) |
+| ![With the original program as the grader, 980 of 999 match; the same model without it matches 48](docs/pictures/without-the-oracle.jpg) | ![In a new folder with the power installed, Kiro reports that the guard hook refused its edit to a recorded answer](docs/pictures/the-refusal.jpg) |
+| ![Kiro's settings panel in this repository and in a new folder with only the power installed: specs, hooks, steering, the oracle's MCP server and the power](docs/pictures/kiro-panels.jpg) | ![The printed sheet and the phone view of the same job](docs/pictures/for-the-file.jpg) |
+
 ## What the numbers are
 
 **The headline.** After the solver was frozen, 1,000 inputs were drawn at random. QUICK-2
@@ -147,27 +166,29 @@ The full-pipe number in A-018's first row came from the person's prompt, not fro
 
 ## How it was built
 
-Built in Kiro, in 53 sessions. Kiro wrote the specs, the harness, the solver, the app and the
+Built in Kiro, in 53 chat sessions. Kiro wrote the specs, the harness, the solver, the app and the
 power, each rule from what the 1995 program printed:
 
 | Kiro feature | Where it is | What it does here |
 |---|---|---|
-| Specs | `.kiro/specs/` | Seven specs. Requirements cite the recorded case that showed each behaviour; a script fails when a citation is missing. |
+| Specs | `.kiro/specs/` | Seven specs. The solver's acceptance criteria, all about what the program does, each cite the recorded case that showed it; a script fails when a citation is missing. |
 | MCP server | `oracle/mcp_server.py`, `.kiro/settings/mcp.json` | The oracle: boots the original in an emulator in Docker and answers one case at a time. |
 | Custom agents | `.kiro/agents/` | The Exhumer questions the program and writes requirements. The Skeptic tries to disprove them. |
 | Hooks | `.kiro/hooks/` | The guard refuses any edit to a recorded answer. Two more grade the rebuild after each task and on save, and one reports the ledger when a turn ends. |
 | Steering | `.kiro/steering/` | The oracle law: the dead program is right about what it does, even where the textbook disagrees. |
-| Workflow | `.kiro/workflows/` | Exhume, then let the Skeptic attack the result. |
+| Workflow | `.kiro/workflows/` | Chains the Exhumer and the Skeptic, and ships in the power. In this build each agent ran in its own session instead. |
 | Power | `powers/oracle-bones/` | The method packaged for another program: the server, the `resurrect` skill, and the files a new workspace needs. |
 | Property tests | `app/test/`, `oracle/tests/` | fast-check and Hypothesis, with expected values taken from the recorded answers. |
 
-[docs/build-log.md](docs/build-log.md) records every session, and
 [docs/prompts.md](docs/prompts.md) has every prompt word for word (79 prompts), exported from
-Kiro's own session files.
+Kiro's own session files. [docs/build-log.md](docs/build-log.md) is the diary of the build, in 17
+numbered working sessions and the shorter runs between them.
 
 Some pieces were done outside Kiro, and the build log marks each one: the first drafts of the
-plan, specs, steering, hooks and agents, written with another AI coding assistant before session
-1 and then rewritten by Kiro; the real cross-section data; the headline batch and the two
+plan, specs, steering, hooks, agents and workflow, written with another AI coding assistant before
+session 1 (Kiro rewrote the specs and changed the hooks and agents as it built; the steering and
+the workflow are still those drafts, apart from one change Kiro made to `structure.md`); the real
+cross-section data; the headline batch and the two
 ablation runs; and, after Kiro's usage limit was reached on 2026-11-26, the fixes that the clean
 install called for, three corrected rows of the held-out record, this README and the script that
 exports the prompts; and, when the limit refused the prompt for task 18.0 on 2026-11-27, the
@@ -199,7 +220,8 @@ does not appear in the app or on its printed sheet.
 
 ## Sources
 
-Every figure in this README, in the app and in the demo video, with where it comes from.
+Every figure in this README, in the app and in the demo video
+(https://www.youtube.com/watch?v=KVpJEelnPdA), with where it comes from.
 
 - **QUICK-2, FEMA, 1995, and FEMA's list of accepted models.** FEMA, "Hydraulic Numerical Models
   Meeting the Minimum Requirement of National Flood Insurance Program":

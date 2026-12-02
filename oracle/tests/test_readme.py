@@ -70,7 +70,8 @@ def test_no_count_in_the_readme_is_typed_apart_from_these():
 def test_the_sessions_prompts_specs_and_tools():
     head = _read("docs/prompts.md")
     sessions, prompts = re.search(r"^(\d+) sessions, (\d+) prompts", head, re.M).groups()
-    assert "in %s sessions" % sessions in README
+    # Kiro's chat sessions; the build log numbers its working sessions separately (2026-12-02).
+    assert "in %s chat sessions" % sessions in README
     assert "(%s prompts)" % prompts in README
     specs = [p for p in (ROOT / ".kiro" / "specs").iterdir() if p.is_dir()]
     assert "%s specs." % WORDS[len(specs)] in README

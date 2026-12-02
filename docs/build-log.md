@@ -2984,3 +2984,9 @@ reviewers given the material but not my conclusions:
   and in a new folder with only the power installed (the same hooks, the oracle law, the power's
   server connected, Oracle Bones under Powers). `devpost/gallery/build.mjs` makes it as
   `kiro-panels`.
+- **The demo video is public**: https://www.youtube.com/watch?v=KVpJEelnPdA, 2 min 53 s. The
+  README links it, the 71-second Short and the write-up on the author's site, and shows six of the
+  gallery sheets (`docs/pictures/`). Three of its sentences now match what the repository shows,
+  as the story's did that morning: 53 chat sessions, with the build log's 17 numbered working
+  sessions; the steering and the workflow as drafted before session 1, apart from one change to
+  `structure.md`; and the workflow, which chains the two agents but was not run in this build.
