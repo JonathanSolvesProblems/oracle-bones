@@ -485,6 +485,22 @@ function slides(d) {
     block: [['Counted', 'from .kiro/, oracle/ and the git history when this slide was built'], ['Log', 'docs/build-log.md: every prompt, each session, and where Kiro changed the plan']],
   });
 
+  // Kiro's own panels (added 2026-12-02, after a cold read found only one sheet showed Kiro itself).
+  list.push({
+    name: 'kiro-panels',
+    alt: "Kiro's settings panel in this repository and in a new folder with only the power installed: specs, hooks, steering, the oracle's MCP server and the power.",
+    h1: `Kiro's own panels, here and in a new folder`,
+    main: `<div class="col" style="flex:0 0 370px"><div class="tag"><b>This repository</b> · mid-build</div><div class="shot dark contain"><img src="${frameUrl('kiro-panel-repo.png')}"></div></div>
+      <div class="col" style="flex:0 0 370px"><div class="tag"><b>A new folder</b> · the power only</div><div class="shot dark contain"><img src="${frameUrl('kiro-panel-clean.png')}"></div></div>
+      <div class="col" style="justify-content:center"><table class="t"><tbody>
+      <tr><td class="num">${d.kiro.specs}</td><td>specs, in .kiro/specs/</td></tr>
+      <tr><td class="num">${d.kiro.hooks}</td><td>hooks; the guard refuses any edit to a recorded answer</td></tr>
+      <tr><td class="num">${d.kiro.steering}</td><td>steering files; the oracle law is always loaded</td></tr>
+      <tr><td class="num">${d.kiro.tools}</td><td>tools on the oracle's MCP server here, 12 in the power</td></tr>
+      <tr><td class="num">1</td><td>power, Oracle Bones: it brings the hooks, the law and the server into a new folder</td></tr></tbody></table></div>`,
+    block: [['Pictures', 'frames of the Kiro window recorded on 2026-11-26, cropped, not edited']],
+  });
+
   return list;
 }
 

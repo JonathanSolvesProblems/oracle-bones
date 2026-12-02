@@ -2966,3 +2966,9 @@ reviewers given the material but not my conclusions:
 - Not changed, noted: a visitor whose open tab still runs a build from before 2026-11-27 can lose
   typed values once, when the new worker takes the page over; on a phone the result is shown above
   the form but comes after it in the tab order.
+- **A ninth gallery sheet, Kiro's own panels.** The cold read found that only one sheet showed
+  Kiro itself. Two frames of the 2026-11-26 recordings, cropped and not edited, show the settings
+  panel in this repository (specs, the four hooks, the steering, the oracle's server with 9 tools)
+  and in a new folder with only the power installed (the same hooks, the oracle law, the power's
+  server connected, Oracle Bones under Powers). `devpost/gallery/build.mjs` makes it as
+  `kiro-panels`.
