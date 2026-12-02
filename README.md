@@ -99,8 +99,10 @@ not run there.
 [![The demo video on YouTube, 2 min 53 s: QUICK-2's screen and Quickened's answer for the same section](https://img.youtube.com/vi/KVpJEelnPdA/maxresdefault.jpg)](https://www.youtube.com/watch?v=KVpJEelnPdA)
 
 The demo video, 2 min 53 s: https://www.youtube.com/watch?v=KVpJEelnPdA. A 71-second cut:
-https://www.youtube.com/shorts/-D8y2wQPGOE. The write-up of how it was made, on the author's site:
-https://jonathanandrei.com/blog/quickened-oracle-bones-fema-quick2-flood-program-rebuilt-from-the-binary/
+https://www.youtube.com/shorts/-D8y2wQPGOE. The write-up of how it was made, on DEV:
+https://dev.to/jonathansolvesstuff/quickened-fema-still-lists-a-1995-flood-program-that-no-longer-starts-so-i-rebuilt-it-and-let-the-2ko3
+(first published on the author's site:
+https://jonathanandrei.com/blog/quickened-oracle-bones-fema-quick2-flood-program-rebuilt-from-the-binary/)
 
 Six of the entry's gallery sheets, made by `devpost/gallery/build.mjs` from the live app, the
 results files and frames of the Kiro window recorded on 2026-11-26:
